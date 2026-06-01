@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
-const formatTime = (milliseconds) => {
+const formatTime = (milliseconds: number): string => {
   const minutes = Math.floor(milliseconds / 60000)
   const seconds = Math.floor((milliseconds % 60000) / 1000)
   const centiseconds = Math.floor((milliseconds % 1000) / 10)
@@ -13,10 +13,10 @@ const formatTime = (milliseconds) => {
 }
 
 function App() {
-  const [elapsedTime, setElapsedTime] = useState(0)
-  const [isRunning, setIsRunning] = useState(false)
-  const [laps, setLaps] = useState([])
-  const startedAtRef = useRef(0)
+  const [elapsedTime, setElapsedTime] = useState<number>(0)
+  const [isRunning, setIsRunning] = useState<boolean>(false)
+  const [laps, setLaps] = useState<number[]>([])
+  const startedAtRef = useRef<number>(0)
 
   useEffect(() => {
     if (!isRunning) {
